@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: heap-leak-lab
+
+server:
+  port: 8080
+
+# Lab settings: bigger payloads = faster OutOfMemoryError
+lab:
+  report-size-kb: 100        # cache scenario: size of each cached report
+  audit-snapshot-kb: 50      # threadlocal scenario: size of each audit snapshot
+  fixed-cache-max-size: 200  # fixed profile: max entries in the bounded cache
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # heapdump and threaddump are exposed ONLY because this is a local lab.
+        # Never expose them in a real application (see question 19 of the interview guide).
+        include: health,info,metrics,heapdump,threaddump
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.gowtham.heaplab: INFO

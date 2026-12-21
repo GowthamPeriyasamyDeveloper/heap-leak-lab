@@ -1,0 +1,7 @@
+# Activated with: --spring.profiles.active=fixed
+# Swaps every leaky bean for its corrected version:
+#   cache       -> BoundedReportService (Caffeine, max size + expiry, record key)
+#   threadlocal -> SafeAuditFilter       (clear() in finally)
+#   metrics     -> BoundedOrderMetrics   (low-cardinality tags + MeterFilter guard)
+lab:
+  fixed-cache-max-size: 200

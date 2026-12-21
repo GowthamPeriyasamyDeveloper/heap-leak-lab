@@ -1,0 +1,28 @@
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Lab output (heap dumps can be hundreds of MB - never commit them)
+dumps/*
+!dumps/.gitkeep
+logs/*
+!logs/.gitkeep
+*.hprof
+*_Leak_Suspects*.zip
+*_System_Overview*.zip
+*_Top_Components*.zip
+*.index
+*.threads
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
